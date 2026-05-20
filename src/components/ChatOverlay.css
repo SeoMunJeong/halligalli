@@ -1,0 +1,53 @@
+.chat-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+.chat-overlay__bubble {
+  position: absolute;
+  max-width: 58vw;
+  background: rgba(15, 25, 20, 0.88);
+  border: 2px solid var(--pc, #f6e05e);
+  border-radius: 16px;
+  padding: 7px 12px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.45);
+  backdrop-filter: blur(6px);
+  animation: bubbleShow 4.2s ease forwards;
+}
+
+@keyframes bubbleShow {
+  0%   { opacity: 0; transform: var(--translate, translateX(-50%)) translateY(6px); }
+  8%   { opacity: 1; transform: var(--translate, translateX(-50%)) translateY(0); }
+  72%  { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* For bubbles whose transform already has a translateX or translateY,
+   we layer the appear-offset via a separate property */
+.chat-overlay__bubble[style*="translateX(-50%)"] {
+  --translate: translateX(-50%);
+}
+.chat-overlay__bubble[style*="translateY(-50%)"] {
+  --translate: translateY(-50%);
+}
+
+.chat-overlay__name {
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: var(--pc, #f6e05e);
+  letter-spacing: 0.03em;
+}
+
+.chat-overlay__text {
+  font-size: 0.88rem;
+  color: #f0f0f0;
+  line-height: 1.4;
+  word-break: break-word;
+}

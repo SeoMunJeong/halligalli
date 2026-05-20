@@ -1,0 +1,55 @@
+.card {
+  border-radius: 14px;
+  border: 3px solid rgba(255,255,255,0.3);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  user-select: none;
+  flex-shrink: 0;
+}
+
+.card--sm { width: 60px; height: 84px; }
+.card--md { width: 90px; height: 126px; }
+.card--lg { width: 120px; height: 168px; }
+
+.card--back {
+  background: linear-gradient(135deg, #2d6a4f, #1b4332);
+  border-color: #52b788;
+}
+
+.card__back-pattern {
+  font-size: 2.5rem;
+  opacity: 0.5;
+}
+
+.card--face {
+  background: #fff8f0;
+  border-color: var(--fruit-color, #ccc);
+}
+
+.card__fruits {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.card__fruit {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  line-height: 1;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.15));
+}
+
+.card--face .card--sm .card__fruit { font-size: 1rem; }
+
+.card__count {
+  position: absolute;
+  bottom: 4px;
+  right: 6px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  opacity: 0.7;
+}

@@ -1,0 +1,136 @@
+.room-screen {
+  min-height: 100dvh;
+  padding: 20px;
+  max-width: 480px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.room-screen__back {
+  background: none;
+  border: none;
+  color: rgba(255,255,255,0.5);
+  font-size: 0.9rem;
+  padding: 4px 0;
+  cursor: pointer;
+  text-align: left;
+  width: fit-content;
+}
+
+.room-screen__hero {
+  text-align: center;
+  padding: 16px 0 8px;
+}
+
+.room-screen__bell {
+  font-size: 3rem;
+}
+
+.room-screen__title {
+  font-size: 2rem;
+  font-weight: 900;
+  color: #f6e05e;
+  margin: 6px 0 0;
+}
+
+.room-screen__section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.room-screen__label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: rgba(255,255,255,0.5);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.room-screen__input {
+  background: rgba(255,255,255,0.1);
+  border: 2px solid rgba(255,255,255,0.15);
+  border-radius: 12px;
+  padding: 14px 16px;
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 600;
+  outline: none;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.room-screen__input:focus {
+  border-color: #f6e05e;
+}
+
+.room-screen__input--code {
+  letter-spacing: 0.3em;
+  text-align: center;
+  font-size: 1.4rem;
+  text-transform: uppercase;
+  flex: 1;
+}
+
+.room-screen__join-row {
+  display: flex;
+  gap: 10px;
+}
+
+.room-screen__error {
+  background: rgba(255,60,60,0.15);
+  border: 1px solid rgba(255,80,80,0.3);
+  border-radius: 10px;
+  padding: 10px 14px;
+  color: #ff8080;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.room-screen__btn {
+  padding: 16px;
+  border-radius: 14px;
+  border: none;
+  font-size: 1.1rem;
+  font-weight: 800;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.1s;
+}
+
+.room-screen__btn:active { transform: scale(0.97); }
+.room-screen__btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.room-screen__btn--primary {
+  background: linear-gradient(135deg, #f6e05e, #d97706);
+  color: #7c4a00;
+  box-shadow: 0 6px 20px rgba(180,120,0,0.4);
+}
+
+.room-screen__btn--join {
+  background: rgba(255,255,255,0.1);
+  color: #fff;
+  border: 2px solid rgba(255,255,255,0.2);
+  padding: 14px 20px;
+  font-size: 1rem;
+  border-radius: 12px;
+  white-space: nowrap;
+}
+
+.room-screen__divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: rgba(255,255,255,0.3);
+  font-size: 0.85rem;
+}
+
+.room-screen__divider::before,
+.room-screen__divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: rgba(255,255,255,0.1);
+}

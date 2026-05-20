@@ -1,0 +1,126 @@
+.home {
+  min-height: 100dvh;
+  padding: 28px 20px 40px;
+  max-width: 480px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.home__hero {
+  text-align: center;
+  padding: 16px 0;
+}
+
+.home__bell {
+  font-size: 4rem;
+  animation: swing 2s ease-in-out infinite;
+}
+
+@keyframes swing {
+  0%, 100% { transform: rotate(-8deg); }
+  50%       { transform: rotate(8deg); }
+}
+
+.home__title {
+  font-size: 3rem;
+  font-weight: 900;
+  color: #f6e05e;
+  margin: 6px 0 0;
+  letter-spacing: -0.02em;
+}
+
+.home__sub {
+  font-size: 1rem;
+  color: rgba(255,255,255,0.35);
+  letter-spacing: 0.2em;
+  margin: 4px 0 0;
+}
+
+.home__buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.home__btn {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 20px;
+  border-radius: 18px;
+  border: 2px solid transparent;
+  cursor: pointer;
+  text-align: left;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.1s;
+}
+
+.home__btn:active { transform: scale(0.98); }
+
+.home__btn--local {
+  background: linear-gradient(135deg, rgba(246,224,94,0.15), rgba(217,119,6,0.15));
+  border-color: rgba(246,224,94,0.3);
+}
+
+.home__btn--online {
+  background: linear-gradient(135deg, rgba(6,214,160,0.15), rgba(0,150,100,0.15));
+  border-color: rgba(6,214,160,0.3);
+}
+
+.home__btn-icon {
+  font-size: 2rem;
+  flex-shrink: 0;
+}
+
+.home__btn-text {
+  flex: 1;
+}
+
+.home__btn-label {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #fff;
+  margin-bottom: 3px;
+}
+
+.home__btn-desc {
+  font-size: 0.82rem;
+  color: rgba(255,255,255,0.5);
+}
+
+.home__btn-arrow {
+  font-size: 1.2rem;
+  color: rgba(255,255,255,0.3);
+}
+
+.home__rules {
+  background: rgba(255,255,255,0.05);
+  border-radius: 14px;
+  overflow: hidden;
+  margin-top: auto;
+}
+
+.home__rules summary {
+  padding: 14px 16px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.5);
+  font-weight: 600;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.home__rules-body {
+  padding: 0 16px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.home__rules-body p {
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.65);
+  margin: 0;
+  line-height: 1.5;
+}

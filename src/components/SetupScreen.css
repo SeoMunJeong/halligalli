@@ -1,0 +1,223 @@
+.setup__back {
+  background: none;
+  border: none;
+  color: rgba(255,255,255,0.5);
+  font-size: 0.9rem;
+  padding: 4px 0;
+  cursor: pointer;
+  text-align: left;
+  width: fit-content;
+}
+
+.setup {
+  min-height: 100dvh;
+  padding: 24px 20px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 480px;
+  margin: 0 auto;
+  overflow-y: auto;
+}
+
+.setup__hero {
+  text-align: center;
+  padding: 20px 0 8px;
+}
+
+.setup__bell {
+  font-size: 3.5rem;
+  animation: swing 2s ease-in-out infinite;
+}
+
+@keyframes swing {
+  0%, 100% { transform: rotate(-8deg); }
+  50%       { transform: rotate(8deg); }
+}
+
+.setup__title {
+  font-size: 2.8rem;
+  font-weight: 900;
+  color: #f6e05e;
+  margin: 4px 0 0;
+  letter-spacing: -0.02em;
+}
+
+.setup__sub {
+  font-size: 1rem;
+  color: rgba(255,255,255,0.4);
+  margin: 0;
+  letter-spacing: 0.15em;
+}
+
+.setup__section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.setup__section-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: rgba(255,255,255,0.5);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.setup__num-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.num-btn {
+  flex: 1;
+  padding: 14px;
+  border-radius: 14px;
+  border: 2px solid rgba(255,255,255,0.15);
+  background: rgba(255,255,255,0.07);
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.num-btn--active {
+  background: #d97706;
+  border-color: #f6e05e;
+  color: #fff;
+}
+
+.player-config {
+  background: rgba(255,255,255,0.06);
+  border-radius: 14px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border: 2px solid rgba(255,255,255,0.08);
+}
+
+.player-config__row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.player-config__num {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: rgba(255,255,255,0.5);
+  min-width: 24px;
+}
+
+.player-config__name {
+  flex: 1;
+  background: rgba(255,255,255,0.1);
+  border: 2px solid rgba(255,255,255,0.15);
+  border-radius: 10px;
+  padding: 8px 12px;
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 600;
+  outline: none;
+}
+
+.player-config__name:focus {
+  border-color: #f6e05e;
+}
+
+.player-config__type {
+  display: flex;
+  gap: 6px;
+}
+
+.type-btn {
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 2px solid rgba(255,255,255,0.15);
+  background: transparent;
+  color: rgba(255,255,255,0.6);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  white-space: nowrap;
+}
+
+.type-btn--active {
+  background: rgba(246,224,94,0.2);
+  border-color: #f6e05e;
+  color: #f6e05e;
+}
+
+.player-config__difficulty {
+  display: flex;
+  gap: 6px;
+}
+
+.diff-btn {
+  flex: 1;
+  padding: 8px 4px;
+  border-radius: 10px;
+  border: 2px solid rgba(255,255,255,0.12);
+  background: transparent;
+  color: rgba(255,255,255,0.6);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.diff-btn--active {
+  background: rgba(6,214,160,0.2);
+  border-color: #06d6a0;
+  color: #06d6a0;
+}
+
+.setup__rules {
+  background: rgba(255,255,255,0.05);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.setup__rules summary {
+  padding: 14px 16px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.6);
+  font-weight: 600;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.setup__rules-body {
+  padding: 0 16px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.setup__rules-body p {
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.7);
+  margin: 0;
+  line-height: 1.5;
+}
+
+.setup__start {
+  padding: 18px;
+  background: linear-gradient(135deg, #f6e05e, #d97706);
+  border: none;
+  border-radius: 16px;
+  font-size: 1.2rem;
+  font-weight: 900;
+  color: #7c4a00;
+  cursor: pointer;
+  letter-spacing: 0.05em;
+  box-shadow: 0 6px 20px rgba(180,120,0,0.4);
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.1s;
+}
+
+.setup__start:active { transform: scale(0.97); }
