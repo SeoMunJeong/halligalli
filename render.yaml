@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: halligalli-server
+    runtime: node
+    buildCommand: npm install
+    startCommand: node server/index.js
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: ALLOWED_ORIGIN
+        value: https://halligalli-iota.vercel.app
