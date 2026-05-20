@@ -40,6 +40,20 @@
   line-height: 1.3;
 }
 
+/* 3-4 player compact mode */
+.board--compact {
+  padding: 5px;
+  gap: 4px;
+}
+
+.board--compact .board__center {
+  gap: 5px;
+}
+
+.board--compact .board__message {
+  font-size: 0.72rem;
+}
+
 .board__bottom {
   flex: 1;
 }
@@ -91,20 +105,10 @@
 }
 
 .side-player__card-wrap {
-  width: 60px;
-  height: 60px;
-  background: #fff8f0;
-  border-radius: 10px;
-  border: 2px solid rgba(200,180,100,0.3);
   display: flex;
   align-items: center;
   justify-content: center;
-  flex-wrap: wrap;
-  gap: 2px;
-  padding: 4px;
 }
-
-.side-player__card { text-align: center; }
 
 .side-player__empty {
   font-size: 0.8rem;

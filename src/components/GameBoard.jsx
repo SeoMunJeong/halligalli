@@ -39,22 +39,10 @@ function SidePlayer({ player, isCurrentTurn, flipAnimKey, onFlip, isOnline }) {
         <span className="side-player__count">🃏{total}</span>
       </div>
       <div className="side-player__card-wrap">
-        {topCard ? (
-          <div className="side-player__card" key={flipAnimKey}>
-            <span style={{ fontSize: '1.4rem' }}>
-              {Array.from({ length: topCard.count }).map((_, i) => (
-                <span key={i}>
-                  {topCard.fruit === 'strawberry' ? '🍓'
-                    : topCard.fruit === 'banana' ? '🍌'
-                    : topCard.fruit === 'plum' ? '🍇'
-                    : '🍋'}
-                </span>
-              ))}
-            </span>
-          </div>
-        ) : (
-          <div className="side-player__empty">—</div>
-        )}
+        {topCard
+          ? <CardDisplay card={topCard} size="sm" animKey={flipAnimKey} />
+          : <div className="side-player__empty">—</div>
+        }
       </div>
       {canFlip && (
         <button className="side-player__flip" onPointerDown={onFlip}>▶ 뒤집기</button>
@@ -226,6 +214,7 @@ function OnlineGameBoard({ roomCode, myPlayerId, initialGameState, onHome }) {
 function BoardView({ state, fruitCounts, bellActive, myPlayerId, isOnline, onFlip, onRing, onContinue, onHome }) {
   const { players, currentPlayerIndex, totalPlayers } = state;
   const numPlayers = players.length;
+  const compact = numPlayers >= 3;
 
   // Play card flip sound whenever a new card lands on the table
   // supports both flipCount (online) and flipAnimKey (local)
@@ -246,19 +235,18 @@ function BoardView({ state, fruitCounts, bellActive, myPlayerId, isOnline, onFli
   const isMyTurn = currentPlayerIndex === myPlayerId;
 
   return (
-    <div className="board">
+    <div className={`board${compact ? ' board--compact' : ''}`}>
       {/* Top Player */}
       <div className="board__top">
         <PlayerArea
           player={topPlayer}
           isCurrentTurn={currentPlayerIndex === topPlayer.id}
           isBottom={false}
-          // In online mode, no 180° rotation – each player has their own screen
-          // In local mode, keep rotation for pass-the-phone
           isHuman={isOnline ? false : !topPlayer.isAI}
           flipAnimKey={topPlayer.tableCards.length}
           showFlipHint={!isOnline && currentPlayerIndex === topPlayer.id && !topPlayer.isAI}
           onFlip={isOnline ? () => {} : onFlip}
+          compact={compact}
         />
       </div>
 
@@ -307,6 +295,7 @@ function BoardView({ state, fruitCounts, bellActive, myPlayerId, isOnline, onFli
           flipAnimKey={bottomPlayer.tableCards.length}
           showFlipHint={isMyTurn && !bottomPlayer.isAI}
           onFlip={onFlip}
+          compact={compact}
         />
       </div>
 

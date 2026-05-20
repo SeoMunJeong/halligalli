@@ -167,3 +167,34 @@
   color: rgba(255,255,255,0.5);
   font-style: italic;
 }
+
+/* 3-4 player compact mode: use sm cards (60×84px) */
+.player-area--compact {
+  padding: 7px 10px;
+}
+
+.player-area--compact .player-area__pile,
+.player-area--compact .player-area__table {
+  width: 60px;
+  height: 84px;
+}
+
+.player-area--compact .player-area__pile-empty,
+.player-area--compact .player-area__table-empty {
+  width: 60px;
+  height: 84px;
+}
+
+.player-area--compact .player-area__name {
+  font-size: 0.82rem;
+}
+
+.player-area--compact .player-area__cards {
+  gap: 5px;
+}
+
+.player-area--compact .flip-btn {
+  padding: 9px;
+  font-size: 0.88rem;
+  margin-top: 7px;
+}

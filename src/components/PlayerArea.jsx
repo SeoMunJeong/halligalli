@@ -9,6 +9,7 @@ export default function PlayerArea({
   isHuman,
   flipAnimKey,
   showFlipHint,
+  compact = false,
 }) {
   const topCard = player.tableCards.length > 0
     ? player.tableCards[player.tableCards.length - 1]
@@ -24,6 +25,7 @@ export default function PlayerArea({
         isBottom ? 'player-area--bottom' : 'player-area--top',
         isCurrentTurn ? 'player-area--active' : '',
         player.eliminated ? 'player-area--eliminated' : '',
+        compact ? 'player-area--compact' : '',
       ].join(' ')}
     >
       <div className="player-area__header">
@@ -41,7 +43,7 @@ export default function PlayerArea({
         <div className="player-area__pile">
           {deckCount > 0 ? (
             <>
-              <CardDisplay faceDown size="md" />
+              <CardDisplay faceDown size={compact ? 'sm' : 'md'} />
               {deckCount > 1 && (
                 <div className="player-area__pile-shadow" />
               )}
@@ -57,7 +59,7 @@ export default function PlayerArea({
         {/* Flipped card on table */}
         <div className="player-area__table">
           {topCard ? (
-            <CardDisplay card={topCard} size="md" animKey={flipAnimKey} />
+            <CardDisplay card={topCard} size={compact ? 'sm' : 'md'} animKey={flipAnimKey} />
           ) : (
             <div className="player-area__table-empty">
               <span>여기에<br />쌓입니다</span>
