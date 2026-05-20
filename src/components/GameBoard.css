@@ -40,18 +40,103 @@
   line-height: 1.3;
 }
 
-/* 3-4 player compact mode */
+/* ── 3-4 player compact mode ─────────────────── */
 .board--compact {
   padding: 5px;
   gap: 4px;
 }
 
-.board--compact .board__center {
+/* Center strip: fruit counter + bell side by side */
+.board__center-strip {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+.board__strip-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+/* Smaller bell in the strip */
+.board__center-strip .bell-btn {
+  width: 66px;
+  height: 66px;
+}
+.board__center-strip .bell-btn__icon {
+  font-size: 1.75rem;
+}
+
+/* Smaller fruit counter items in the strip */
+.board__center-strip .fruit-counter {
   gap: 5px;
+}
+.board__center-strip .fruit-counter__item {
+  padding: 3px 5px;
+  min-width: 36px;
+}
+.board__center-strip .fruit-counter__emoji {
+  font-size: 1rem;
+}
+.board__center-strip .fruit-counter__count {
+  font-size: 0.85rem;
 }
 
 .board--compact .board__message {
   font-size: 0.72rem;
+  max-width: 100%;
+}
+
+/* Side players row: fills remaining space equally */
+.board__sides {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  gap: 8px;
+}
+
+.board__sides .side-player {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Expanded side player: shows deck + table like PlayerArea */
+.side-player--expanded {
+  justify-content: center;
+}
+
+.side-player__cards-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  flex: 1;
+}
+
+.side-player__pile,
+.side-player__table-slot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.side-player__pile-empty,
+.side-player__table-empty {
+  width: 60px;
+  height: 84px;
+  border-radius: 10px;
+  border: 2px dashed rgba(255,255,255,0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255,255,255,0.25);
+  font-size: 0.65rem;
+  text-align: center;
+  line-height: 1.4;
 }
 
 .board__bottom {

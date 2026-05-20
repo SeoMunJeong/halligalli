@@ -23,7 +23,7 @@ function getLayoutPlayers(players, myPlayerId) {
   return Array.from({ length: n }, (_, i) => players[(myPlayerId + i) % n]);
 }
 
-function SidePlayer({ player, isCurrentTurn, flipAnimKey, onFlip, isOnline }) {
+function SidePlayer({ player, isCurrentTurn, flipAnimKey, onFlip, isOnline, expanded = false }) {
   const topCard = player.tableCards.at(-1);
   const total = player.deck.length + player.tableCards.length;
   const canFlip = isCurrentTurn && !player.isAI && !player.eliminated && onFlip;
@@ -33,18 +33,39 @@ function SidePlayer({ player, isCurrentTurn, flipAnimKey, onFlip, isOnline }) {
       'side-player',
       isCurrentTurn ? 'side-player--active' : '',
       player.eliminated ? 'side-player--eliminated' : '',
+      expanded ? 'side-player--expanded' : '',
     ].join(' ')}>
       <div className="side-player__header">
         <span>{player.isAI ? '🤖' : '👤'}</span>
         <span className="side-player__name">{player.name}</span>
         <span className="side-player__count">🃏{total}</span>
       </div>
-      <div className="side-player__card-wrap">
-        {topCard
-          ? <CardDisplay card={topCard} size="sm" animKey={flipAnimKey} />
-          : <div className="side-player__empty">—</div>
-        }
-      </div>
+
+      {expanded ? (
+        <div className="side-player__cards-row">
+          <div className="side-player__pile">
+            {player.deck.length > 0
+              ? <CardDisplay faceDown size="sm" />
+              : <div className="side-player__pile-empty">빈 덱</div>
+            }
+          </div>
+          <span className="side-player__arrow">→</span>
+          <div className="side-player__table-slot">
+            {topCard
+              ? <CardDisplay card={topCard} size="sm" animKey={flipAnimKey} />
+              : <div className="side-player__table-empty">여기에<br />쌓임</div>
+            }
+          </div>
+        </div>
+      ) : (
+        <div className="side-player__card-wrap">
+          {topCard
+            ? <CardDisplay card={topCard} size="sm" animKey={flipAnimKey} />
+            : <div className="side-player__empty">—</div>
+          }
+        </div>
+      )}
+
       {canFlip && (
         <button className="side-player__flip" onPointerDown={onFlip}>▶ 뒤집기</button>
       )}
@@ -251,40 +272,59 @@ function BoardView({ state, fruitCounts, bellActive, myPlayerId, isOnline, onFli
         />
       </div>
 
-      {/* Middle row */}
-      <div className="board__middle">
-        {sideLeft && (
-          <SidePlayer
-            player={sideLeft}
-            isCurrentTurn={currentPlayerIndex === sideLeft.id}
-            flipAnimKey={sideLeft.tableCards.length}
-            onFlip={isOnline && currentPlayerIndex === myPlayerId ? null : onFlip}
-            isOnline={isOnline}
-          />
-        )}
-        {!sideLeft && <div className="board__middle-spacer" />}
+      {compact ? (
+        <>
+          {/* 3-4 player: center controls in a compact horizontal strip */}
+          <div className="board__center-strip">
+            <div className="board__strip-row">
+              <FruitCounter fruitCounts={fruitCounts} totalPlayers={totalPlayers} />
+              <BellButton
+                onRing={onRing}
+                disabled={!bellActive || state.phase === 'bell_result'}
+              />
+            </div>
+            <div className="board__message">{state.message}</div>
+          </div>
 
-        <div className="board__center">
-          <FruitCounter fruitCounts={fruitCounts} totalPlayers={totalPlayers} />
-          <BellButton
-            onRing={onRing}
-            disabled={!bellActive || state.phase === 'bell_result'}
-          />
-          <div className="board__message">{state.message}</div>
-        </div>
-
-        {sideRight ? (
-          <SidePlayer
-            player={sideRight}
-            isCurrentTurn={currentPlayerIndex === sideRight.id}
-            flipAnimKey={sideRight.tableCards.length}
-            onFlip={isOnline && currentPlayerIndex === myPlayerId ? null : onFlip}
-            isOnline={isOnline}
-          />
-        ) : (
+          {/* Side players get their own full-width row */}
+          <div className="board__sides">
+            {sideLeft && (
+              <SidePlayer
+                player={sideLeft}
+                isCurrentTurn={currentPlayerIndex === sideLeft.id}
+                flipAnimKey={sideLeft.tableCards.length}
+                onFlip={isOnline && currentPlayerIndex !== myPlayerId ? null : onFlip}
+                isOnline={isOnline}
+                expanded
+              />
+            )}
+            {sideRight && (
+              <SidePlayer
+                player={sideRight}
+                isCurrentTurn={currentPlayerIndex === sideRight.id}
+                flipAnimKey={sideRight.tableCards.length}
+                onFlip={isOnline && currentPlayerIndex !== myPlayerId ? null : onFlip}
+                isOnline={isOnline}
+                expanded
+              />
+            )}
+          </div>
+        </>
+      ) : (
+        /* 2-player: original middle row */
+        <div className="board__middle">
           <div className="board__middle-spacer" />
-        )}
-      </div>
+          <div className="board__center">
+            <FruitCounter fruitCounts={fruitCounts} totalPlayers={totalPlayers} />
+            <BellButton
+              onRing={onRing}
+              disabled={!bellActive || state.phase === 'bell_result'}
+            />
+            <div className="board__message">{state.message}</div>
+          </div>
+          <div className="board__middle-spacer" />
+        </div>
+      )}
 
       {/* Bottom Player (always "me") */}
       <div className="board__bottom">
