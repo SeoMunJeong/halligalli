@@ -5,6 +5,7 @@ import socket from '../socket';
 import PlayerArea from './PlayerArea';
 import BellButton from './BellButton';
 import FruitCounter from './FruitCounter';
+import CardDisplay from './CardDisplay';
 import ResultOverlay from './ResultOverlay';
 import Chat from './Chat';
 import ChatOverlay from './ChatOverlay';
